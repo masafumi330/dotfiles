@@ -1,0 +1,12 @@
+# Go
+- LSP: gopls
+- formatter: gofumpt, goimports
+- linter: 
+
+# typescript
+- LSP: vtsls
+- formatter
+- linter: 
+
+# SQL
+- formatter: sql_formatter

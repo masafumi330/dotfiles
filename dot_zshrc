@@ -33,9 +33,9 @@ alias gpfirst='git push -u origin HEAD' # HEAD にすることで「今いるブ
 alias gp='git push'
 alias pull='git pull'
 
-export PATH="$HOME/.local/bin:$PATH"
-export N_PREFIX="$HOME/.n"
-export PATH="$N_PREFIX/bin:$PATH"
+# export PATH="$HOME/.local/bin:$PATH"
+# export N_PREFIX="$HOME/.n"
+# export PATH="$N_PREFIX/bin:$PATH"
 
 ## fzf -------------------------------------------------------------------
 # Ctrl+R: コマンド履歴検索 / Ctrl+T: ファイル選択 / Alt+C: ディレクトリ移動
@@ -64,7 +64,7 @@ bindkey '^g' _ghq_fzf_widget # Ctrl+G に割り当て
 
 ## Plugins ---------------------------------------------------------------
 source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+# source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 ## Starship prompt -------------------------------------------------------
 eval "$(starship init zsh)"
