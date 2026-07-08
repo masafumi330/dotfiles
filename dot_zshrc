@@ -16,12 +16,17 @@
 #
 # RPROMPT='%F{white}[%T%f]'
 
+## Completion ------------------------------------------------------------
+if type brew &>/dev/null; then
+  FPATH="${HOMEBREW_PREFIX:-$(brew --prefix)}/share/zsh/site-functions:$FPATH"
+fi
+autoload -Uz compinit
+compinit
+
 ## Aliases -------------------------------------------------------------------
 # Editor
 alias v='nvim'
 alias cat='bat'
-alias today-nippo="nvim ~/nippo/$(date +%Y-%m-%d).md"
-alias img='wezterm imgcat'
 
 # Git
 alias gc='git checkout'
@@ -63,7 +68,7 @@ bindkey '^g' _ghq_fzf_widget # Ctrl+G に割り当て
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
 
 ## Plugins ---------------------------------------------------------------
-source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+source "${HOMEBREW_PREFIX:-$(brew --prefix)}/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
 # source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 ## Starship prompt -------------------------------------------------------
