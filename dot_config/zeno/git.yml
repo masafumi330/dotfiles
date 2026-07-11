@@ -1,0 +1,39 @@
+# ~/.config/zeno/10-snippets.yml
+snippets:
+  - name: git status
+    keyword: gs
+    snippet: git status --short --branch
+
+  - name: git commit message
+    keyword: gm
+    snippet: git commit -m '{{commit_message}}'
+
+  - name: git switch
+    keyword: gsw
+    snippet: git switch {{branch}}
+
+  - keyword: gpl
+    snippet: git pull
+
+  - keyword: gfe
+    snippet: git fetch
+
+  - keyword: gln
+    snippet: git log {{branch}}..HEAD --name-only
+
+  - keyword: gds
+    snippet: git diff --stat {{branch}}..HEAD
+
+  - name: git checkout origin branch file
+    keyword: gco
+    snippet: git checkout origin/{{branch}} -- {{path}}
+
+  - name: branch
+    keyword: B
+    snippet: git symbolic-ref --short HEAD
+    context:
+      lbuffer: '^git\s+checkout\s+'
+
+  - keyword: lg
+    snippet: lazygit
+    evaluate: true # eval snippet
