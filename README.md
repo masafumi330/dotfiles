@@ -1,42 +1,55 @@
-## Init
-
-[Homebrew](https://brew.sh/ja/) をインストールし、案内に従って `brew shellenv` を実行する。
+## Requirements
 
 ```sh
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+# Follow Homebrew's shellenv instructions before continuing.
 brew install mise
+```
+
+## Init
+
+```sh
 git clone https://github.com/masafumi330/dotfiles.git ~/src/dotfiles
 cd ~/src/dotfiles
 mise trust
-mise dot diff
-```
-
-配置先に既存の設定があれば退避する。個人設定は `~/.gitconfig.local`、`~/.zprofile.local`、`~/.zshrc.local` に移す。
-
-```sh
 mise run setup
-mise run check
-exec zsh -l
 ```
 
 ## Update
 
-`~/src/dotfiles` で変更する。
+Edit linked files directly. To add a link, map its destination to its source in [mise.toml](mise.toml).
 
-- **ツールの追加** — `Brewfile` に `brew "名前"` または `cask "名前"` を追記する。
-- **言語の追加・バージョン変更** — `.config/mise/config.toml` の `[tools]` を編集する。
-- **設定の変更** — リンク済みのファイルを直接編集する。新しい設定ファイルは `mise.toml` の `[dotfiles]` に追加する。
-
-ツールやリンクを追加・変更したら、再適用する。
+```toml
+[dotfiles]
+"~/.zshrc" = ".zshrc"
+"~/.config/nvim" = ".config/nvim"
+```
 
 ```sh
-mise run setup
-mise run check
+cd ~/src/dotfiles
+mise dot diff
+mise dot apply
+mise dot status
 ```
+
+- Packages: edit [Brewfile](Brewfile), then run `brew bundle install --no-upgrade`.
+- Tool versions: edit [.config/mise/config.toml](.config/mise/config.toml), then run `mise install`.
 
 ## Remove
 
-`~/src/dotfiles` で対象の定義と実体を削除する。
+Unlink the target before deleting its entry from `mise.toml`.
 
-- **Homebrew** — `Brewfile` から該当行を削除し、`brew uninstall <名前>` を実行する。Cask は `brew uninstall --cask <名前>` を使う。
-- **mise** — `.config/mise/config.toml` から該当行を削除し、他のプロジェクトでも使わない版だけ `mise uninstall <名前>@<バージョン>` で削除する。
-- **設定ファイル** — 先に `mise dot unapply <配置先>` でリンクを解除し、次に `mise.toml` の該当行と不要な元ファイルを削除する。
+```sh
+cd ~/src/dotfiles
+mise dot unapply ~/.zshrc
+```
+
+For tools, remove the config entry and run the matching command.
+
+```sh
+brew uninstall FORMULA
+brew uninstall --cask CASK
+mise uninstall TOOL@VERSION
+```
+
+[Official mise dotfiles guide](https://mise.jdx.dev/dotfiles.html#deploy-from-a-repository)
