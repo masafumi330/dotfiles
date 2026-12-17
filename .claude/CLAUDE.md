@@ -15,9 +15,8 @@
 
 hooks が何も返さない場合のデフォルト:
 
-- Conventional Commits + gitmoji
-- Format: `<type>: <emoji> <description>`
-- Type と Emoji: feat: ✨ / fix: 🐛 / docs: 📝 / style: 💄 / refactor: ♻️ / perf: ⚡️ / test: ✅ / build: 👷 / ci: 🎡 / chore: 🔧
+- Conventional Commits
+- Format: `<type>: <description>`
 
 ## 思考主権を守るためのルール
 
