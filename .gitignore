@@ -1,1 +1,21 @@
+# macOS metadata
+.DS_Store
+._*
+
+# Local configuration and secrets
 *.local
+.env
+.env.*
+!.env.example
+!.env.sample
+/.claude/settings.local.json
+/.claude/.credentials.json
+/.claude/history.jsonl
+/.claude/projects/
+/.zsh_history
+/.zcompdump*
+
+# Editor swap files and backups
+*.swp
+*.swo
+*~
