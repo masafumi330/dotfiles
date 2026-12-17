@@ -3,7 +3,6 @@
 "~/.zprofile" = ".zprofile"
 "~/.zshrc" = ".zshrc"
 "~/.gitconfig" = ".gitconfig"
-"~/.markdownlint.yaml" = ".markdownlint.yaml"
 "~/.config/starship.toml" = ".config/starship.toml"
 "~/.config/nvim" = ".config/nvim"
 "~/.config/gwq/config.toml" = ".config/gwq/config.toml"

@@ -17,7 +17,7 @@ Run `mise run setup` to install Homebrew dependencies without upgrading existing
 
 ## Style and Naming
 
-Use two spaces for Zsh blocks and follow the surrounding indentation in Lua files. Name plugin files after the plugin, such as `gitsigns.lua`. Neovim’s Conform configuration selects StyLua for Lua, shfmt for Bash, and Prettier for JSON and Markdown. Follow `.markdownlint.yaml` for Markdown linting.
+Use two spaces for Zsh blocks and follow the surrounding indentation in Lua files. Name plugin files after the plugin, such as `gitsigns.lua`. Neovim’s Conform configuration selects StyLua for Lua, shfmt for Bash, and Prettier for JSON and Markdown.
 
 ## Verification
 
