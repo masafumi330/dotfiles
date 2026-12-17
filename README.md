@@ -1,10 +1,7 @@
 ## Requirements
 
-```sh
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-# Follow Homebrew's shellenv instructions before continuing.
-brew install mise
-```
+1. [Install Homebrew](https://brew.sh/)
+2. Install mise `$ brew install mise`
 
 ## Setup
 
