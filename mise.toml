@@ -16,3 +16,38 @@
 "~/.claude/skills/git-commit/SKILL.md" = ".claude/skills/git-commit/SKILL.md"
 "~/.claude/skills/nippo/SKILL.md" = ".claude/skills/nippo/SKILL.md"
 "~/.claude/skills/nippo/template.md" = ".claude/skills/nippo/template.md"
+
+# Only setup installs missing tools. Keep check read-only.
+[settings]
+task.run_auto_install = false
+
+[tasks.setup]
+description = "Install Homebrew packages, link dotfiles and install Go and Node.js"
+run = """
+set -eu
+command -v brew >/dev/null || { echo 'Homebrew is required. See README.md.' >&2; exit 1; }
+brew bundle install --file=./Brewfile --no-upgrade
+mise dot apply
+mise install
+"""
+
+[tasks.check]
+description = "Verify Homebrew packages, dotfiles, Zsh and development tools"
+run = """
+set -eu
+failed=0
+check() {
+  "$@" || { echo "Failed: $*" >&2; failed=1; }
+}
+
+check brew bundle check --file=./Brewfile --no-upgrade --verbose
+check mise dot status --missing
+check zsh -n ~/.zprofile
+check zsh -n ~/.zshrc
+check mise which go
+check mise which node
+check go version
+check node -v
+check nvim --version
+exit "$failed"
+"""

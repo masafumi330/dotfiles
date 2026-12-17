@@ -1,6 +1,6 @@
 # macOS 開発環境の移行計画
 
-新しい Mac で Homebrew と mise を用意し、このリポジトリから `mise run setup` を実行すれば、Orca で Zsh・Starship・Neovim を使って Go と Node.js の開発を始められる状態を目指す。Phase 3 まで実装し、一時ホームで検証済み。初期構築タスクと既存機への適用は未完了。
+新しい Mac で Homebrew と mise を用意し、このリポジトリから `mise run setup` を実行すれば、Orca で Zsh・Starship・Neovim を使って Go と Node.js の開発を始められる状態を目指す。Phase 5 の検証中。既存機への適用は未完了。
 
 ## 管理の分担
 
@@ -47,7 +47,8 @@ Go はパッチ版、Node.js はマイナー版とパッチ版の更新を許容
 
 ## 4. 初期構築の自動化
 
-- [ ] Brewfile に mise、Starship、Orca、gwq、Claude Code を追加する。setup と check タスクを実装する。
+- [x] Brewfile に mise、Starship、Orca、gwq、Claude Code を追加し、setup と check を実装した。
+- [x] 一時ホームで再適用、リンク欠落、既存ファイルの競合、パッケージ導入失敗時の停止を確認。Homebrew と Neovim はテスト用コマンドで代替した。
 
 ### 新規 Mac での手順案
 
@@ -55,7 +56,7 @@ Go はパッチ版、Node.js はマイナー版とパッチ版の更新を許容
 2. `brew install mise` を実行し、`mise dot --help` で機能を確認。Git でこのリポジトリを ~/src/dotfiles に clone し、移動して設定を読んでから `mise trust` を実行する。
 3. `mise dot diff` と `mise dot apply --dry-run` で対象を確認する。既存ファイルがあれば差分を取り込み、競合するパスだけを退避する。強制上書きは使わない。
 4. `mise run setup` で次の処理を順番に実行する。失敗時はその場で停止し、修正後に再実行できるようにする。
-   1. `brew bundle install --file=./Brewfile` で一括導入。Orca は `tap "stablyai/orca"` と `cask "stablyai/orca/orca"` を指定。既存の手動導入版と競合したら自動置換しない。
+   1. `brew bundle install --file=./Brewfile --no-upgrade` で一括導入。Orca は `tap "stablyai/orca"` と `cask "stablyai/orca/orca"` を指定。既存の手動導入版と競合したら自動置換しない。
    2. `mise dot apply` で設定を配置する。
    3. `mise install` で Go と Node.js を導入する。
 5. Orca で新しいログインシェルを開き、Neovim の初回プラグイン同期と Mason の導入を確認する。アプリの認証は個別に行う。
@@ -63,10 +64,18 @@ Go はパッチ版、Node.js はマイナー版とパッチ版の更新を許容
 
 ## 5. 検証と切り替え
 
-- [ ] 新しいシェルで Tab 補完、Ctrl+R、Ctrl+G と gwq の設定を確認する。
+### 一時ホームで確認した項目
 
-- [ ] 新規ユーザーで試行後、既存機で chezmoi の適用を止めて切り替える。両方から同じパスを更新しない。
-- [ ] `mise run check` に brew bundle check --file=./Brewfile、mise dot status、zsh -n ~/.zshrc、go version、node -v、nvim --version を含める。ホームと個別プロジェクトで期待する版が選ばれることも確認する。
+- [x] 実機と同じ3件の競合を再現し、既存ファイルの内容が保持されることを確認。mise 自身の設定は競合検出前に配置される。
+- [x] 競合の退避後に15件を配置し、再適用で変更がないことを確認。Git と Zsh のローカル設定も読み込まれた。
+- [x] ログインシェルで /usr/local の Homebrew、Tab 補完、Git 補完定義、Ctrl+G の割り当てを確認。fzf がない状態で Ctrl+R は標準の履歴検索になる。
+- [x] ホームで Go 1.27.4 と Node.js 26.15.0 の起動を確認。サンプルプロジェクトの mise.toml がグローバル設定より優先された。
+- [x] mise run check で Homebrew の依存不足と Neovim の未導入を同時に検出し、終了コード 1 を確認。
+
+### 実機への切り替え前に残る項目
+
+- [ ] 新規ユーザーでの一括導入を確認し、実機の .zprofile、.gitconfig、.claude/settings.json の差分を退避する。chezmoi と mise から同じパスを更新しない。
+- [ ] Brewfile の導入後に mise run check が成功することを確認。fzf の Ctrl+R、ghq の Ctrl+G、gwq の worktree 選択を試す。
 - [ ] Orca で Hack Nerd Font を選び、日本語の表示幅と Starship の記号を確認する。起動エラーがなく、キーバインドが機能する。Neovim で Go と TypeScript の補完、定義移動、保存時整形を試す。
 - [ ] setup を再実行してリンクの重複、設定の追記、意図しない Git 差分がない。旧ターミナルと chezmoi がない環境でも成立すれば移行完了。
 - [ ] 問題があれば新設したリンクだけを照合して解除し、退避した実体と旧設定を復元する。リンク経由の編集は先に保存する。既存アプリのアンインストールと brew bundle cleanup は移行に含めない。
