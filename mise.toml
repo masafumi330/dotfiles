@@ -1,0 +1,18 @@
+[dotfiles]
+"~/.config/mise/config.toml" = ".config/mise/config.toml"
+"~/.zprofile" = ".zprofile"
+"~/.zshrc" = ".zshrc"
+"~/.gitconfig" = ".gitconfig"
+"~/.markdownlint.yaml" = ".markdownlint.yaml"
+"~/.config/starship.toml" = ".config/starship.toml"
+"~/.config/nvim" = ".config/nvim"
+"~/.config/gwq/config.toml" = ".config/gwq/config.toml"
+
+# Keep Claude Code credentials and session data local.
+"~/.claude/CLAUDE.md" = ".claude/CLAUDE.md"
+"~/.claude/settings.json" = ".claude/settings.json"
+"~/.claude/statusline.sh" = ".claude/statusline.sh"
+"~/.claude/skills/claude-code-guide/SKILL.md" = ".claude/skills/claude-code-guide/SKILL.md"
+"~/.claude/skills/git-commit/SKILL.md" = ".claude/skills/git-commit/SKILL.md"
+"~/.claude/skills/nippo/SKILL.md" = ".claude/skills/nippo/SKILL.md"
+"~/.claude/skills/nippo/template.md" = ".claude/skills/nippo/template.md"

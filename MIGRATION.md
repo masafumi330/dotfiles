@@ -1,6 +1,6 @@
 # macOS 開発環境の移行計画
 
-新しい Mac で Homebrew と mise を用意し、このリポジトリから `mise run setup` を実行すれば、Orca で Zsh・Starship・Neovim を使って Go と TypeScript の開発を始められる状態を目指す。Phase 2 のファイル整理まで完了。mise のタスクとホームへの配置は未実装。
+新しい Mac で Homebrew と mise を用意し、このリポジトリから `mise run setup` を実行すれば、Orca で Zsh・Starship・Neovim を使って Go と Node.js の開発を始められる状態を目指す。Phase 3 まで実装し、一時ホームで検証済み。初期構築タスクと既存機への適用は未完了。
 
 ## 管理の分担
 
@@ -8,12 +8,12 @@
 | --- | --- |
 | リポジトリ直下の mise.toml | `[dotfiles]` に配布元と配置先を列挙。setup と check のタスクを定義 |
 | 直下の Brewfile | mise 自身、CLI、GUI アプリ、フォント。初回から clone 先のファイルを使う |
-| ~/.config/mise/config.toml | Go、Node.js、`npm:typescript` の個人用既定版。リポジトリから配置し、どこでも使えるようにする |
+| ~/.config/mise/config.toml | Go 1.27 系と Node.js 26 系。リポジトリから配置し、どこでも使えるようにする |
 | 各開発プロジェクト | mise.toml で Go・Node.js を上書き。TypeScript はプロジェクトの devDependencies と lockfile を優先し、ビルドはその npm script で実行 |
 | Neovim | LazyVim と lazy-lock.json を継承。gopls、goimports、gofumpt、Prettier などは既存の Mason 設定を優先 |
 | マシン固有 | 認証情報、SSH 鍵、Orca のセッション、~/.zshrc.local は配布対象外 |
 
-言語の既定版は現役プロジェクトの go.mod、package.json、CI と照合して固定する。Node.js は対応する LTS を優先。Homebrew は必要なパッケージの導入を保証する範囲とする。
+Go はパッチ版、Node.js はマイナー版とパッチ版の更新を許容する。Homebrew は必要なパッケージの導入を保証する範囲とする。
 
 ## 1. 現状保存とツール選定
 
@@ -41,9 +41,9 @@
 
 ## 3. mise による設定配置と言語管理
 
-- [ ] .zshrc、.gitconfig、.markdownlint.yaml、starship.toml、nvim、mise 設定を明示的にリンクする。既存の Git 個人設定を確認し、必要ならローカル include へ分離。.claude は採用した設定ファイルだけを配置し、親ディレクトリ全体をリンクしない。
-- [ ] Go、Node.js、TypeScript の既定版を決めてグローバル設定に記載する。
-- [ ] ログイン時に brew shellenv、対話時に mise activate zsh と Starship を初期化。Ctrl+G の ghq 検索、Ctrl+R の履歴検索、.zshrc.local を維持する。
+- [x] mise.toml に15件のリンクを定義。Claude Code はファイル単位で配置し、Git の個人設定は既存の .gitconfig.local 読み込みを利用する。
+- [x] Go 1.27 系と Node.js 26 系を指定。TypeScript CLI はグローバル管理から除外。
+- [x] .zprofile で Homebrew、.zshrc で mise と Starship を初期化する。実機への適用前に README の手順で個人設定を移す。
 
 ## 4. 初期構築の自動化
 
@@ -57,7 +57,7 @@
 4. `mise run setup` で次の処理を順番に実行する。失敗時はその場で停止し、修正後に再実行できるようにする。
    1. `brew bundle install --file=./Brewfile` で一括導入。Orca は `tap "stablyai/orca"` と `cask "stablyai/orca/orca"` を指定。既存の手動導入版と競合したら自動置換しない。
    2. `mise dot apply` で設定を配置する。
-   3. `mise install` で Go、Node.js、TypeScript CLI を導入する。
+   3. `mise install` で Go と Node.js を導入する。
 5. Orca で新しいログインシェルを開き、Neovim の初回プラグイン同期と Mason の導入を確認する。アプリの認証は個別に行う。
 6. `mise run check` で下記の検証を行う。日常の更新はリポジトリで git pull --ff-only、差分確認、setup、check の順。リンク済みのファイルは pull 時点で内容が変わるため、更新前にローカル編集を確認する。
 
@@ -66,8 +66,8 @@
 - [ ] 新しいシェルで Tab 補完、Ctrl+R、Ctrl+G と gwq の設定を確認する。
 
 - [ ] 新規ユーザーで試行後、既存機で chezmoi の適用を止めて切り替える。両方から同じパスを更新しない。
-- [ ] `mise run check` に brew bundle check --file=./Brewfile、mise dot status、zsh -n ~/.zshrc、go version、node -v、tsc -v、nvim --version を含める。ホームと個別プロジェクトで期待する版が選ばれることも確認する。
-- [ ] Orca で Hack Nerd Font を選び、日本語の表示幅と Starship の記号を確認する。起動エラーがなく、キーバインドが機能する。Neovim で Go と TypeScript の補完、定義移動、保存時整形を試す。TypeScript の LSP が不足していれば追加する。
+- [ ] `mise run check` に brew bundle check --file=./Brewfile、mise dot status、zsh -n ~/.zshrc、go version、node -v、nvim --version を含める。ホームと個別プロジェクトで期待する版が選ばれることも確認する。
+- [ ] Orca で Hack Nerd Font を選び、日本語の表示幅と Starship の記号を確認する。起動エラーがなく、キーバインドが機能する。Neovim で Go と TypeScript の補完、定義移動、保存時整形を試す。
 - [ ] setup を再実行してリンクの重複、設定の追記、意図しない Git 差分がない。旧ターミナルと chezmoi がない環境でも成立すれば移行完了。
 - [ ] 問題があれば新設したリンクだけを照合して解除し、退避した実体と旧設定を復元する。リンク経由の編集は先に保存する。既存アプリのアンインストールと brew bundle cleanup は移行に含めない。
 

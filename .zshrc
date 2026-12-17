@@ -1,6 +1,7 @@
 ## Completion ------------------------------------------------------------
-if type brew &>/dev/null; then
-  FPATH="${HOMEBREW_PREFIX:-$(brew --prefix)}/share/zsh/site-functions:$FPATH"
+if (( $+commands[brew] )); then
+  typeset -U fpath
+  fpath=("${HOMEBREW_PREFIX:-$(brew --prefix)}/share/zsh/site-functions" $fpath)
 fi
 autoload -Uz compinit
 compinit
@@ -20,7 +21,9 @@ alias pull='git pull'
 
 ## fzf -------------------------------------------------------------------
 # Ctrl+R: コマンド履歴検索 / Ctrl+T: ファイル選択 / Alt+C: ディレクトリ移動
-source <(fzf --zsh)
+if (( $+commands[fzf] )); then
+  source <(fzf --zsh)
+fi
 
 ## ghq + fzf ---------------------------------------------------------------
 # Ctrl+G で ghq 管理リポジトリを fzf で選択して cd する ZLE ウィジェット
@@ -40,5 +43,11 @@ bindkey '^g' _ghq_fzf_widget # Ctrl+G に割り当て
 
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
 
+if (( $+commands[mise] )); then
+  eval "$(mise activate zsh)"
+fi
+
 ## Starship prompt -------------------------------------------------------
-eval "$(starship init zsh)"
+if (( $+commands[starship] )); then
+  eval "$(starship init zsh)"
+fi
